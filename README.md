@@ -138,7 +138,9 @@ All four sampled estimates agreed with the theoretical prediction within three s
 
 The assigned message `11` was simulated at five different resource angles:
 
-$$ \alpha \in \left\{ 0,\frac{\pi}{12},\frac{\pi}{4}, \frac{5\pi}{12},\frac{\pi}{2} \right\} $$
+$$
+\alpha \in \left\{0,\frac{\pi}{12},\frac{\pi}{4},\frac{5\pi}{12},\frac{\pi}{2}\right\}
+$$
 
 The sampled success probabilities were:
 
