@@ -1,327 +1,159 @@
-# Superdense Coding with a Weakly Entangled Resource State
+# Superdense Coding with a Weakly Entangled Pair
 
-**Course:** EEE 6516 — Quantum Computing
+**EEE 6516 — Quantum Computing | Midterm Simulation Assignment | Family S**
 
-**Assignment:** Midterm Simulation Assignment
+This repository studies superdense coding with a partially entangled two-qubit resource. It contains the analytical derivation, Qiskit circuit implementation, exact statevector verification, finite-shot experiments, depolarising-noise study, reproducibility checks, and the final assignment report.
 
-**Protocol:** Superdense Coding (Family S)
+## Assignment configuration
 
-**Implementation:** Python, Qiskit, Qiskit Aer, NumPy
-
-**Notebook:** Jupyter Notebook
-
----
-
-## Overview
-
-This project investigates superdense coding using a partially entangled two-qubit resource state.
-
-Unlike standard superdense coding, which uses a maximally entangled Bell pair, this implementation uses the partially entangled resource state:
-
-$$
-|R_\alpha\rangle =
-\cos\alpha |00\rangle + \sin\alpha |11\rangle
-$$
-
-The objective is to investigate how reduced entanglement affects decoding performance, verify analytical predictions through exact quantum-state simulation, study finite-shot statistical variation, and evaluate the effect of depolarising gate noise.
-
-The implementation covers resource-state preparation, message encoding, quantum-state decoding, exact Statevector verification, finite-shot simulation, statistical analysis, and noisy quantum circuit simulation.
-
-## Experimental Parameters
-
-The assigned experimental parameters are:
-
-| Parameter | Value |
-|---|---|
-| Protocol | Superdense Coding (Family S) |
-| Resource angle | $\alpha = \pi/12$ |
+| Parameter | Assigned value |
+|---|---:|
+| Student ID | `0426062422` |
+| Family | `S` |
+| Resource-state angle | \(\alpha = \pi/12\) |
 | Encoded message | `11` |
-| Number of shots | $N = 2000$ |
+| Shots per standard sampled run | `2,000` |
 | Initial random seed | `23024` |
-| Depolarising error rate | $p = 0.04$ |
-| Noise rates | $0,\ 0.02,\ 0.04,\ 0.08$ |
+| Depolarising gate-error rate | \(p = 0.04\) |
 
-## Protocol Implementation
+The resource state is
 
-### 1. Resource-State Preparation
+\[
+|R_\alpha\rangle = \cos\alpha\,|00\rangle + \sin\alpha\,|11\rangle.
+\]
 
-The resource state is prepared from the initial state $|00\rangle$ using two quantum gates.
+Its ideal decoding success probability is
 
-**Gate 1:** Apply a rotation $R_y(2\alpha)$ to qubit 0.
+\[
+P_{\mathrm{success}}(\alpha)
+= \frac{1+\sin(2\alpha)}{2}.
+\]
 
-**Gate 2:** Apply a CNOT gate with qubit 0 as control and qubit 1 as target.
+For the assigned angle, \(P_{\mathrm{success}}=0.75\). The ideal decoded distribution for message `11` is \(P(11)=0.75\), \(P(01)=0.25\), and zero for the other two outcomes.
 
-The resulting state is:
+## Assignment tasks
 
-$$
-|R_\alpha\rangle =
-\cos\alpha |00\rangle + \sin\alpha |11\rangle
-$$
+1. **Analytical prediction** — Express the resource state in the Bell basis and derive the ideal decoded probability distribution and success probability.
+2. **Circuit construction and exact verification** — Prepare the resource state, encode each of the four messages, decode, and compare exact Qiskit `Statevector` probabilities with the analytical results.
+3. **Ideal sampled experiments** — Run the four-message experiment, scan five resource-state angles, and study sampling error at 100, 1,000, and 10,000 shots.
+4. **Depolarising-noise study** — Compare exact density-matrix probabilities and finite-shot Aer results at noise rates 0, 0.02, 0.04, and 0.08.
+5. **Reproducibility** — Verify the seed allocation, software environment, and generated numerical and graphical outputs.
 
-### 2. Alice's Encoding
+## Key results
 
-Alice encodes a two-bit classical message $b_0b_1$ by applying operations to qubit 0.
+### Exact and sampled decoding
 
-- Apply $X$ if $b_1=1$.
-- Apply $Z$ if $b_0=1$.
-- Apply the $X$ operation before the $Z$ operation.
+The exact statevector distributions agree with the analytical predictions. The sampled success estimates for messages `00`, `01`, `10`, and `11` were 0.7395, 0.7500, 0.7385, and 0.7450, respectively (2,000 shots each).
 
-The encoding operation is therefore:
+### Resource-state angle scan
 
-$$
-U_{b_0b_1}=Z^{b_0}X^{b_1}
-$$
+| \(\alpha\) | 0 | \(\pi/12\) | \(\pi/4\) | \(5\pi/12\) | \(\pi/2\) |
+|---|---:|---:|---:|---:|---:|
+| Exact success | 0.5000 | 0.7500 | 1.0000 | 0.7500 | 0.5000 |
+| Sampled success | 0.4965 | 0.7545 | 1.0000 | 0.7555 | 0.4915 |
 
-### 3. Bob's Decoding
+### Sampling error versus shots
 
-Bob decodes the transmitted message using:
-
-1. CNOT from qubit 0 to qubit 1.
-2. Hadamard gate on qubit 0.
-3. Measurement of both qubits in the computational basis.
-
-### 4. Exact Statevector Verification
-
-Qiskit's `Statevector` functionality is used to calculate the exact decoded probability distributions for all four possible messages:
-
-- `00`
-- `01`
-- `10`
-- `11`
-
-The results are converted into textbook qubit order, where qubit 0 is the leftmost bit.
-
-## Theoretical Prediction
-
-The ideal probability of correctly decoding a message is:
-
-$$ P_{\mathrm{success}}(\alpha)  = \frac{1+\sin(2\alpha)}{2} $$
-
-For the assigned resource angle $\alpha=\pi/12$:
-
-$$ P_{\mathrm{success}} = \frac{1+\sin(\pi/6)}{2} = 0.75 $$
-
-Therefore, the expected ideal decoding success probability is 75%, while the probability of obtaining the alternative decoded outcome is 25%.
-
-## Simulation Experiments
-
-### Task 2 — Circuit Construction and Exact Verification
-
-The exact verification includes:
-
-- Two-gate resource-state preparation.
-- Alice's four possible encoding operations.
-- Bob's decoding circuit.
-- Exact Statevector probability distributions.
-- Verification of textbook bit ordering.
-
-The theoretical and exact simulation distributions agree.
-
-### Task 3 — Finite-Shot Simulation
-
-Three experiments were conducted using ideal, noise-free quantum circuit simulations.
-
-**Experiment 1: Four-message decoding**
-
-All four possible messages were simulated using 2,000 shots each.
-
-| Message | Sampled success probability | Exact probability |
-|---|---:|---:|
-| `00` | 0.7395 | 0.7500 |
-| `01` | 0.7500 | 0.7500 |
-| `10` | 0.7385 | 0.7500 |
-| `11` | 0.7450 | 0.7500 |
-
-All four sampled estimates agreed with the theoretical prediction within three standard errors.
-
-**Experiment 2: Effect of the resource-state angle**
-
-The assigned message `11` was simulated at five different resource angles:
-
-$$
-\alpha \in \{0,\frac{\pi}{12},\frac{\pi}{4},\frac{5\pi}{12},\frac{\pi}{2}\}
-$$
-
-The sampled success probabilities were:
-
-| Resource angle | Sampled success | Exact success |
-|---|---:|---:|
-| $0$ | 0.4965 | 0.5000 |
-| $\pi/12$ | 0.7545 | 0.7500 |
-| $\pi/4$ | 1.0000 | 1.0000 |
-| $5\pi/12$ | 0.7555 | 0.7500 |
-| $\pi/2$ | 0.4915 | 0.5000 |
-
-The maximum decoding success probability occurs at $\alpha=\pi/4$, corresponding to a maximally entangled resource state.
-
-**Experiment 3: Effect of the number of measurement shots**
-
-The assigned resource angle and message were kept fixed while varying the number of measurement shots.
-
-| Shots | Seed | Sampled success | Standard error |
+| Shots \(N\) | Sampled success | Predicted SE | Absolute error |
 |---:|---:|---:|---:|
-| 100 | 23033 | 0.7900 | 0.043301 |
-| 1,000 | 23034 | 0.7490 | 0.013693 |
-| 10,000 | 23035 | 0.7534 | 0.004330 |
+| 100 | 0.7900 | 0.043301 | 0.0400 |
+| 1,000 | 0.7490 | 0.013693 | 0.0010 |
+| 10,000 | 0.7534 | 0.004330 | 0.0034 |
 
-The statistical uncertainty follows the expected relationship:
+### Depolarising-noise results
 
-$$
-SE(N)\propto\frac{1}{\sqrt{N}}
-$$
-
-### Task 4 — Depolarising Gate-Noise Study
-
-The effect of depolarising gate noise was investigated at four error rates:
-
-$$
-p\in\{0,\ 0.02,\ 0.04,\ 0.08\}
-$$
-
-The assigned message `11`, resource angle $\alpha=\pi/12$, and 2,000 measurement shots were used for every noisy experiment.
-
-Both sampled and exact noisy probability distributions were calculated.
-
-| Noise rate | Seed | Exact success | Sampled success |
+| Noise rate | Exact success | Sampled success | SE |
 |---:|---:|---:|---:|
-| 0.00 | 23036 | 0.750000 | 0.7605 |
-| 0.02 | 23037 | 0.702053 | 0.7110 |
-| 0.04 | 23038 | 0.658026 | 0.6670 |
-| 0.08 | 23039 | 0.580687 | 0.5920 |
+| 0.00 | 0.750000 | 0.7605 | 0.009682 |
+| 0.02 | 0.702053 | 0.7110 | 0.010227 |
+| 0.04 | 0.658026 | 0.6670 | 0.010607 |
+| 0.08 | 0.580687 | 0.5920 | 0.011034 |
 
-The results demonstrate a reduction in decoding success probability as the depolarising error rate increases.
+At the assigned noise rate \(p=0.04\), the exact success probability is 0.658026, compared with 0.750000 without gate noise.
 
-At the assigned noise rate $p=0.04$, the exact success probability decreases from 0.750000 to 0.658026.
+## Result figures
 
-## Generated Figures
+### Success probability versus resource-state angle
 
-The simulation produces three main figures.
+The sampled results follow the theoretical curve and show the maximum at the maximally entangled point \(\alpha=\pi/4\).
 
-### 1. Success Probability vs Resource-State Angle
+![Success probability versus resource-state angle](task3_success_vs_alpha.png)
 
-Shows how the decoding success probability changes with the resource-state angle, comparing simulation results with the theoretical prediction.
+### Sampling error versus number of shots
 
-![Success Probability vs Resource-State Angle](task3_success_vs_alpha.png)
+The predicted standard error scales as \(1/\sqrt{N}\). The observed error is not required to decrease monotonically because the shot-count runs use independent samples.
 
-### 2. Sampling Error vs Number of Shots
+![Sampling error versus number of shots](task3_error_vs_N.png)
 
-Compares observed absolute probability error with the theoretically predicted standard error on logarithmic axes.
+### Success probability versus depolarising noise
 
-![Sampling Error vs Number of Shots](task3_error_vs_N.png)
+The exact and sampled decoding probabilities decrease as the depolarising gate-error rate increases.
 
-### 3. Success Probability vs Depolarising Noise
+![Success probability versus depolarising noise](task4_success_vs_noise.png)
 
-Compares sampled decoding probabilities with exact noisy probabilities across the four depolarising error rates.
+## Repository contents
 
-![Success Probability vs Depolarising Noise](task4_success_vs_noise.png)
-
-## Technology Stack
-
-| Technology | Purpose |
+| File | Description |
 |---|---|
-| Python 3.12 | Programming environment |
-| Qiskit 2.5.2 | Quantum circuit construction |
-| Qiskit Aer 0.17.2 | Quantum circuit simulation |
-| NumPy 2.5.3 | Numerical calculations |
-| Matplotlib | Plot generation |
-| Jupyter Notebook | Interactive experiments |
+| `0426062422_EEE6516_Midterm_All_Tasks.ipynb` | Consolidated Jupyter notebook covering Tasks 1–5 |
+| `0426062422_midterm_report.pdf` | Final report PDF: four-page report body followed by the handwritten analytical appendix |
+| `midterm.py` | Standalone simulation runner, if present in the repository checkout |
+| `eee6516_helpers.py` | Supplied course helper module used for Aer runs and noisy exact probabilities |
+| `assignment-report.tex` | LaTeX source for the report |
+| `references.bib` | Bibliography database |
+| `task3_success_vs_alpha.png` | Angle-scan plot |
+| `task3_error_vs_N.png` | Shot-count error plot |
+| `task4_success_vs_noise.png` | Depolarising-noise plot |
+| `task3_*.csv`, `task4_*.csv` | Numerical experiment outputs |
 
-## Project Structure
+The notebook generates its CSV files and figures in the current working directory when its cells are executed.
 
-```text
-midterm/
-│
-├── README.md
-├── .gitignore
-│
-├── Task2_Superdense_Coding.ipynb
-├── 0426062422_midterm.py
-├── eee6516_helpers.py
-│
-├── task2_exact_distributions.csv
-├── task3_four_messages.csv
-├── task3_angle_scan.csv
-├── task3_error_vs_N.csv
-├── task4_noise_results.csv
-│
-├── task3_success_vs_alpha.png
-├── task3_error_vs_N.png
-├── task4_success_vs_noise.png
-│
-├── results.txt
-│
-├── assignment-report.tex
-└── assignment-report.pdf
-```
+## Environment and requirements
 
-The generated output files are produced by the notebook cells or the standalone simulation script. The handwritten analytical derivation is maintained separately as the report appendix.
+The reported simulation environment was:
 
-## Installation and Execution
+- Python 3.12.3
+- Qiskit 2.5.2
+- Qiskit Aer 0.17.2
+- NumPy 2.5.3
+- Matplotlib
+- Jupyter Notebook or JupyterLab
 
-### 1. Clone the repository
+Use the compatible course environment and install the required packages if needed:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd YOUR_REPOSITORY_NAME
+python -m pip install "qiskit==2.5.2" "qiskit-aer==0.17.2" "numpy==2.5.3" matplotlib jupyter
 ```
 
-### 2. Create a Python virtual environment
+Keep `eee6516_helpers.py` beside the notebook or standalone script. The helper is part of the course-provided simulation setup and should not be modified.
+
+## Run the notebook
+
+From the repository root, activate the course Python environment and launch Jupyter:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+jupyter notebook 0426062422_EEE6516_Midterm_All_Tasks.ipynb
 ```
 
-### 3. Install dependencies
-
-```bash
-python -m pip install \
-    "qiskit==2.5.2" \
-    "qiskit-aer==0.17.2" \
-    "numpy==2.5.3" \
-    matplotlib \
-    jupyter \
-    ipykernel
-```
-
-### 4. Run the standalone simulation
-
-```bash
-python 0426062422_midterm.py
-```
-
-The standalone script executes the analytical prediction, exact Statevector verification, sampled experiments, and depolarising noise study.
-
-Alternatively, open `Task2_Superdense_Coding.ipynb` in Visual Studio Code, select the configured Python kernel, and execute the notebook cells sequentially.
-
-The supplied `eee6516_helpers.py` file must remain in the same directory as the Python simulation script.
+In Jupyter, select **Kernel → Restart Kernel and Run All Cells**. The notebook reports the installed software versions, performs analytical and numerical checks, runs the seeded experiments, and writes the result tables and figures.
 
 ## Reproducibility
 
-The experiments use reproducible random seeds.
+Sampled experiments use consecutive seeds allocated in this order:
 
-The initial seed is `23024`, and the seed is incremented by one for each subsequent sampled run.
-
-| Experiment | Seed range |
+| Experiment | Seeds |
 |---|---|
-| Four-message simulation | 23024–23027 |
-| Resource-angle scan | 23028–23032 |
+| Four-message experiment | 23024–23027 |
+| Angle scan | 23028–23032 |
 | Shot-count experiment | 23033–23035 |
-| Depolarising noise study | 23036–23039 |
+| Depolarising-noise study | 23036–23039 |
 
-The numerical outputs are saved as CSV files, while Matplotlib generates the corresponding figures.
+The notebook includes assertions for the analytical distributions and seed allocation. Qiskit's statevector output is converted to textbook bit order so that qubit 0 is represented as the leftmost bit.
 
-The simulation environment prints the Python and package versions used during execution.
+## Report
 
-## Academic Integrity and Acknowledgment
-
-This project was developed as an individual EEE 6516 midterm simulation assignment.
-
-The supplied course helper module is retained without modification.
-
-AI assistance used for coding, debugging, interpreting simulation outputs, and report formatting should be declared in the submitted report according to the course's academic-integrity requirements.
+The submitted report is available here: **[0426062422_midterm_report.pdf](0426062422_midterm_report.pdf)**. The report body is four pages; the handwritten analytical appendix is included after it.
 
 ---
 
-**EEE 6516 — Quantum Computing**
-**Midterm Simulation Assignment — Superdense Coding (Family S)**
+*EEE 6516 — Quantum Computing | Midterm simulation assignment*
