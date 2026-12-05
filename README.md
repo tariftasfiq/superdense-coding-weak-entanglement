@@ -197,23 +197,23 @@ At the assigned noise rate $p=0.04$, the exact success probability decreases fro
 
 The simulation produces three main figures.
 
-### 1. Success Probability vs Resource Angle
+### 1. Success Probability vs Resource-State Angle
 
-Shows how the resource-state angle influences decoding success. Sampled results are compared with the theoretical success-probability curve, including standard-error bars.
+Shows how the decoding success probability changes with the resource-state angle, comparing simulation results with the theoretical prediction.
 
-File: `task3_success_vs_alpha.png`
+![Success Probability vs Resource-State Angle](task3_success_vs_alpha.png)
 
 ### 2. Sampling Error vs Number of Shots
 
 Compares observed absolute probability error with the theoretically predicted standard error on logarithmic axes.
 
-File: `task3_error_vs_N.png`
+![Sampling Error vs Number of Shots](task3_error_vs_N.png)
 
 ### 3. Success Probability vs Depolarising Noise
 
 Compares sampled decoding probabilities with exact noisy probabilities across the four depolarising error rates.
 
-File: `task4_success_vs_noise.png`
+![Success Probability vs Depolarising Noise](task4_success_vs_noise.png)
 
 ## Technology Stack
 
