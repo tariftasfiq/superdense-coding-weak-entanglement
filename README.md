@@ -52,10 +52,10 @@ Superdense coding is a quantum communication protocol in which a sender communic
 
 This project studies what happens when the shared resource is not maximally entangled. The resource is parameterised by an angle \(\alpha\):
 
-\[
+$$
 |R_\alpha\rangle =
 \cos\alpha\,|00\rangle+\sin\alpha\,|11\rangle.
-\]
+$$
 
 The angle controls the amount of entanglement in the state. The central objective is to evaluate how this parameter changes the probability of correctly recovering the encoded message. A second objective is to measure how depolarising gate noise further reduces the decoding success probability.
 
@@ -82,33 +82,33 @@ The following values are the assigned parameters used for the reported experimen
 | Family | `S` |
 | Resource-state angle | \(\alpha=\pi/12\) |
 | Encoded message for the assigned case | `11` |
-| Standard number of shots | \(N=2,000\) |
+| Standard number of shots | \(N=2{,}000\) |
 | Initial random seed | `23024` |
 | Depolarising gate-error rate | \(p=0.04\) |
 
 The corresponding resource state is
 
-\[
+$$
 |R_{\pi/12}\rangle =
 \cos\left(\frac{\pi}{12}\right)|00\rangle+
 \sin\left(\frac{\pi}{12}\right)|11\rangle.
-\]
+$$
 
 The ideal success probability is
 
-\[
+$$
 P_{\mathrm{success}}(\alpha)
 =\frac{1+\sin(2\alpha)}{2}.
-\]
+$$
 
 At \(\alpha=\pi/12\),
 
-\[
+$$
 P_{\mathrm{success}}
 =\frac{1+\sin(\pi/6)}{2}
 =\frac{1+1/2}{2}
 =0.75.
-\]
+$$
 
 Therefore, in the ideal noiseless experiment, the assigned message `11` is decoded correctly with probability **75%**.
 
@@ -120,16 +120,16 @@ Therefore, in the ideal noiseless experiment, the assigned message `11` is decod
 
 The shared two-qubit state is
 
-\[
+$$
 |R_\alpha\rangle =
 \cos\alpha\,|00\rangle+\sin\alpha\,|11\rangle.
-\]
+$$
 
 The computational-basis amplitudes are \(\cos\alpha\) and \(\sin\alpha\). The state is normalised because
 
-\[
+$$
 \cos^2\alpha+\sin^2\alpha=1.
-\]
+$$
 
 The parameter \(\alpha\) controls the entanglement:
 
@@ -143,58 +143,58 @@ The maximum entanglement occurs at \(\alpha=\pi/4\).
 
 The relevant Bell states are
 
-\[
+$$
 |\Phi^+\rangle =
 \frac{|00\rangle+|11\rangle}{\sqrt{2}},
 \qquad
 |\Phi^-\rangle =
 \frac{|00\rangle-|11\rangle}{\sqrt{2}}.
-\]
+$$
 
 Using
 
-\[
+$$
 |00\rangle=\frac{|\Phi^+\rangle+|\Phi^-\rangle}{\sqrt{2}},
 \qquad
 |11\rangle=\frac{|\Phi^+\rangle-|\Phi^-\rangle}{\sqrt{2}},
-\]
+$$
 
 the resource state can be written as
 
-\[
+$$
 |R_\alpha\rangle =
 a|\Phi^+\rangle+b|\Phi^-\rangle,
-\]
+$$
 
 where
 
-\[
+$$
 a=\frac{\cos\alpha+\sin\alpha}{\sqrt{2}},
 \qquad
 b=\frac{\cos\alpha-\sin\alpha}{\sqrt{2}}.
-\]
+$$
 
 The corresponding Bell-component probabilities are
 
-\[
+$$
 |a|^2=\frac{1+\sin(2\alpha)}{2},
 \qquad
 |b|^2=\frac{1-\sin(2\alpha)}{2}.
-\]
+$$
 
 For the assigned angle \(\alpha=\pi/12\),
 
-\[
+$$
 a=\frac{\sqrt{3}}{2},
 \qquad
 b=\frac{1}{2},
-\]
+$$
 
 and hence
 
-\[
+$$
 |a|^2=0.75,\qquad |b|^2=0.25.
-\]
+$$
 
 ### 3.3 Encoding operations
 
@@ -221,27 +221,27 @@ Bob applies the inverse decoding circuit:
 
 For the assigned message `11`, the decoded state is
 
-\[
+$$
 |\psi_{\mathrm{decoded}}\rangle
 =-b|01\rangle+a|11\rangle.
-\]
+$$
 
 Thus,
 
-\[
+$$
 P(01)=|b|^2=0.25,
 \qquad
 P(11)=|a|^2=0.75.
-\]
+$$
 
 The probability of recovering the correct message `11` is therefore
 
-\[
+$$
 \boxed{
 P_{\mathrm{success}}(\alpha)
 =\frac{1+\sin(2\alpha)}{2}
 }
-\]
+$$
 
 for this protocol and resource-state family.
 
@@ -257,19 +257,19 @@ The simulation follows the standard superdense-coding sequence: prepare the shar
 
 The resource state is prepared from \(|00\rangle\) using
 
-\[
+$$
 R_y(2\alpha)
-\]
+$$
 
 on qubit 0, followed by a CNOT gate from qubit 0 to qubit 1:
 
-\[
+$$
 |00\rangle
 \xrightarrow{R_y(2\alpha)\otimes I}
 \cos\alpha|00\rangle+\sin\alpha|10\rangle
 \xrightarrow{\mathrm{CNOT}}
 \cos\alpha|00\rangle+\sin\alpha|11\rangle.
-\]
+$$
 
 ### 4.2 Alice's encoding
 
@@ -311,9 +311,9 @@ The noisy experiment applies depolarising gate noise after one-qubit and two-qub
 
 The tested noise rates are
 
-\[
+$$
 p\in\{0,\ 0.02,\ 0.04,\ 0.08\}.
-\]
+$$
 
 The purpose is to observe how increasing gate noise changes the probability of correctly decoding the assigned message. The exact density-matrix results are compared with finite-shot Aer estimates.
 
@@ -410,10 +410,10 @@ The sampling study uses the assigned angle and message `11`.
 
 The standard error for a binomial success estimate is
 
-\[
+$$
 \mathrm{SE}=
 \sqrt{\frac{P(1-P)}{N}}.
-\]
+$$
 
 As the number of shots increases, the predicted standard error decreases proportional to \(1/\sqrt{N}\). The observed absolute error does not have to decrease monotonically because each shot-count experiment uses an independent sample.
 
@@ -504,7 +504,6 @@ The helper module `eee6516_helpers.py` is part of the course simulation setup. K
 ```bash
 git clone https://github.com/tariftasfiq/superdense-coding-weak-entanglement.git
 cd superdense-coding-weak-entanglement
-```
 
 ### 10.2 Create and activate a virtual environment
 
