@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# LaTeX build files
+build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.run.xml
+*.synctex.gz
+
+# Course-provided materials
+EEE6516-Midterm-Assignment.pdf
+EEE6516-Midterm-Parameters.pdf
+EEE6516-Midterm-Starter/
+
+# Personal assignment scan
+0426062422-Assignment.pdf
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db

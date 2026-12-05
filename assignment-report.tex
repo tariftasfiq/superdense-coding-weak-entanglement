@@ -1,0 +1,63 @@
+%% EEE 6516 -- Midterm simulation assignment report (individual, at most 4 pages)
+%% Compile with pdfLaTeX (or LuaLaTeX) + Biber, locally or on Overleaf.
+%% For submission, change the package option to [final] to hide the guidance.
+%% Copyright (c) 2026 Sajid Muhaimin Choudhury. All rights reserved.
+\documentclass[11pt]{article}
+\usepackage[guidance]{eee6516report}
+\addbibresource{references.bib}
+
+\reportkind{Midterm simulation assignment}
+\reporttitle{[Assignment problem title]}
+\addmember{Your Name}{0000000}
+\reportrepo{https://github.com/your-account/your-repository}
+\reportdate{\today}
+
+\begin{document}
+\makereporttitle
+
+\section{Problem and personal parameters}\label{sec:problem}
+\guide{Restate the assignment problem in two or three sentences and list
+your personal parameter set exactly as issued (angles, oracle, noise level).}
+
+\section{Analytic prediction}\label{sec:prediction}
+\guide{Predict the result before simulating: probabilities, expectation
+values or fidelities as formulas and numbers. \textbf{This section must be
+done without generative AI.} A neat scan of a handwritten derivation is
+acceptable. Cite any formula you take from a source, e.g.\ \cite{nielsen2010quantum}.}
+
+\section{Simulation method}\label{sec:method}
+\guide{Simulator and versions, circuit construction, shots, seeds, noise model,
+and how you converted the simulator's bit strings to textbook qubit order
+(qubit~0 leftmost).}
+
+\section{Results and verification}\label{sec:results}
+\guide{Compare simulation and prediction in a table or plot with error bars
+$\sqrt{Np(1-p)}$ for sampled counts. State whether they agree within the
+expected statistical spread.}
+
+\section{Non-ideal study}\label{sec:noise}
+\guide{Repeat the simulation with the non-ideal effect specified for your
+parameter set (e.g.\ depolarising noise or readout error) and describe how the
+result degrades.}
+
+\section{Discussion}\label{sec:discussion}
+\guide{Interpret the agreement and the degradation in your own words
+(\textbf{without generative AI}), and state one limitation of your study.}
+
+\begin{statement}{Reproducibility statement}
+\guide{Repository or attached files; Python and package versions; seeds; the
+command that regenerates every number in this report.}
+\end{statement}
+
+\begin{statement}{Generative-AI statement}
+\guide{Sections~\ref{sec:prediction} and~\ref{sec:discussion} must be your own
+work without generative AI. List any AI use for coding, debugging or
+language here.}
+\begin{enumerate}[nosep, label=(\alph*)]
+  \item Parts completed without generative AI: \dots
+  \item Tools used and purpose: \dots
+\end{enumerate}
+\end{statement}
+
+\printbibliography[heading=bibintoc, title=References]
+\end{document}
