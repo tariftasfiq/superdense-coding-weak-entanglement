@@ -95,11 +95,7 @@ The results are converted into textbook qubit order, where qubit 0 is the leftmo
 
 The ideal probability of correctly decoding a message is:
 
-$$
-P_{\mathrm{success}}(\alpha) $$
-=
-$$ \frac{1+\sin(2\alpha)}{2}
-$$
+$$ P_{\mathrm{success}}(\alpha)  = \frac{1+\sin(2\alpha)}{2} $$
 
 For the assigned resource angle $\alpha=\pi/12$:
 
