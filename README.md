@@ -1,9 +1,13 @@
 # Superdense Coding with a Weakly Entangled Resource State
 
 **Course:** EEE 6516 — Quantum Computing
+
 **Assignment:** Midterm Simulation Assignment
+
 **Protocol:** Superdense Coding (Family S)
+
 **Implementation:** Python, Qiskit, Qiskit Aer, NumPy
+
 **Notebook:** Jupyter Notebook
 
 ---
