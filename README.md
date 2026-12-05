@@ -99,13 +99,7 @@ $$ P_{\mathrm{success}}(\alpha)  = \frac{1+\sin(2\alpha)}{2} $$
 
 For the assigned resource angle $\alpha=\pi/12$:
 
-$$
-P_{\mathrm{success}}
-=
-\frac{1+\sin(\pi/6)}{2}
-=
-0.75
-$$
+$$ P_{\mathrm{success}} = \frac{1+\sin(\pi/6)}{2} = 0.75 $$
 
 Therefore, the expected ideal decoding success probability is 75%, while the probability of obtaining the alternative decoded outcome is 25%.
 
